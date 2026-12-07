@@ -31,16 +31,16 @@ export default function AnaSayfa() {
         <div className="buton-grubu">
           {/* <Link> bileşeni ile sayfa yenilenmeden anında geçiş yapılır */}
           <Link href="/dersler" className="buton buton-ana">
-            Derslere Başla (8 Ders) →
+            Next.js Dersleri (8 Ders) →
+          </Link>
+          <Link href="/vue" className="buton buton-vue">
+            Vue.js 3 Öğren (8 Ders) →
           </Link>
           <Link href="/server-actions" className="buton buton-ikincil">
             Server Actions &amp; Veritabanı
           </Link>
           <Link href="/bilesenler" className="buton buton-ikincil">
             Server vs Client Demo
-          </Link>
-          <Link href="/api-ornegi" className="buton buton-ikincil">
-            Backend API Örneği
           </Link>
         </div>
       </section>
@@ -92,12 +92,22 @@ export default function AnaSayfa() {
 │   ├── api/notlar/route.js       `}
           <span className="klasor-aciklama"># Gerçek Backend API (GET, POST, DELETE /api/notlar)</span>
 {`
-│   └── server-actions/
-│       ├── page.js               `}
+│   ├── server-actions/
+│   │   ├── page.js               `}
           <span className="klasor-aciklama"># Server Actions, Form &amp; Kalıcı DB ( /server-actions )</span>
 {`
-│       └── actions.js            `}
+│   │   └── actions.js            `}
           <span className="klasor-aciklama"># "use server" sunucu fonksiyonları + form doğrulama</span>
+{`
+│   └── vue/
+│       ├── page.js               `}
+          <span className="klasor-aciklama"># Vue.js 3 Öğrenme Merkezi + Canlı Lab + Quiz ( /vue )</span>
+{`
+│       └── dersler/[slug]/page.js`}
+          <span className="klasor-aciklama"># 8 Vue.js dersi + gerçek .vue kaynak kodları</span>
+{`
+├── vue-ornekler/*.vue            `}
+          <span className="klasor-aciklama"># Türkçe açıklamalı 8 gerçek Vue 3 (.vue SFC) dosyası</span>
 {`
 ├── lib/veritabani.js             `}
           <span className="klasor-aciklama"># Kalıcı JSON veritabanı katmanı (data/gorevler.json)</span>
@@ -142,6 +152,35 @@ export default function AnaSayfa() {
               <p>{ders.kisaAciklama}</p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* VUE.JS BÖLÜMÜNE HIZLI GEÇİŞ KARTI */}
+      <section className="bolum">
+        <div
+          className="kart kart-vue"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "1rem",
+            flexWrap: "wrap",
+          }}
+        >
+          <div>
+            <span className="etiket etiket-yesil">Yeni • Vue.js 3 Rehberi</span>
+            <h2 style={{ fontSize: "1.35rem", marginBottom: "0.3rem" }}>
+              Vue.js 3&apos;ü de Aynı Kolaylıkla Öğren!
+            </h2>
+            <p style={{ color: "var(--metin-soluk)", maxWidth: "620px" }}>
+              8 Türkçe ders, açılır gerçek <code className="satir-ici-kod">.vue</code>{" "}
+              dosyaları, canlı <code className="satir-ici-kod">ref / v-model / v-for</code>{" "}
+              laboratuvarı, Next.js ↔ Vue karşılaştırma tablosu ve 7 soruluk quiz.
+            </p>
+          </div>
+          <Link href="/vue" className="buton buton-vue">
+            Vue.js Rehberine Git →
+          </Link>
         </div>
       </section>
 

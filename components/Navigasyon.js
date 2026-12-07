@@ -21,11 +21,12 @@ import { usePathname } from "next/navigation";
 // Menüde görünecek sayfaların listesi
 const menuOgeleri = [
   { href: "/", etiket: "Ana Sayfa" },
-  { href: "/dersler", etiket: "Dersler" },
+  { href: "/dersler", etiket: "Next.js Dersler" },
   { href: "/bilesenler", etiket: "Server vs Client" },
   { href: "/veri-cekme", etiket: "Veri Çekme" },
   { href: "/api-ornegi", etiket: "API Örneği" },
-  { href: "/server-actions", etiket: "Server Actions & DB" },
+  { href: "/server-actions", etiket: "Server Actions" },
+  { href: "/vue", etiket: "Vue.js Öğren", vueMu: true },
 ];
 
 export default function Navigasyon() {
@@ -38,7 +39,7 @@ export default function Navigasyon() {
         {/* Site Logosu - Tıklayınca ana sayfaya ("/") gider */}
         <Link href="/" className="logo">
           <span className="logo-rozet">NEXT</span>
-          <span>Next.js Öğren</span>
+          <span>Next.js &amp; Vue</span>
         </Link>
 
         {/* Sayfa Bağlantıları */}
@@ -51,14 +52,16 @@ export default function Navigasyon() {
                 ? mevcutYol === "/"
                 : mevcutYol.startsWith(oge.href);
 
+            const sinif = oge.vueMu
+              ? aktifMi
+                ? "menu-link menu-link-vue-aktif"
+                : "menu-link menu-link-vue"
+              : aktifMi
+                ? "menu-link menu-link-aktif"
+                : "menu-link";
+
             return (
-              <Link
-                key={oge.href}
-                href={oge.href}
-                className={
-                  aktifMi ? "menu-link menu-link-aktif" : "menu-link"
-                }
-              >
+              <Link key={oge.href} href={oge.href} className={sinif}>
                 {oge.etiket}
               </Link>
             );

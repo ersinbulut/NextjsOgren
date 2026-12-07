@@ -16,9 +16,9 @@ import Navigasyon from "@/components/Navigasyon";
 
 // Next.js bu 'metadata' nesnesini otomatik olarak <head> etiketlerine dönüştürür
 export const metadata = {
-  title: "Next.js Öğren | Türkçe Etkileşimli Rehber",
+  title: "Next.js & Vue.js Öğren | Türkçe Etkileşimli Rehber",
   description:
-    "Next.js App Router kavramlarını en basit şekilde, Türkçe açıklamalar ve canlı örneklerle öğrenin.",
+    "Next.js App Router ve Vue.js 3 kavramlarını en basit şekilde, Türkçe açıklamalar ve canlı örneklerle öğrenin.",
 };
 
 export default function RootLayout({ children }) {

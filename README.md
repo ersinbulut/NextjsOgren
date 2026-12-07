@@ -31,7 +31,8 @@ Kodu incelerken şu sırayı takip ederseniz Next.js'in mantığı zihninizde ta
 8. **`app/api/notlar/route.js` ve `components/ApiTestKutusu.js`** → Next.js içinde gerçek Backend API (`GET`, `POST`, `DELETE`).
 9. **`lib/veritabani.js` ve `data/gorevler.json`** → Kalıcı veri erişim katmanı (sunucu kapansa bile silinmeyen veriler, Prisma/PostgreSQL mantığı).
 10. **`app/server-actions/actions.js`, `components/ServerActionForm.js` ve `app/server-actions/page.js`** → `"use server"` Server Actions, `useActionState` ile sunucu doğrulamalı form yönetimi ve `revalidatePath()`.
-11. **`app/not-found.js`** → Özel 404 sayfası.
+11. **`app/vue/page.js`, `app/vue/dersler/[slug]/page.js` ve `vue-ornekler/*.vue`** → 8 derslik Vue.js 3 (Composition API) rehberi, canlı Vue 3 laboratuvarı, açılır gerçek `.vue` kod kartları ve Next.js ↔ Vue karşılaştırması.
+12. **`app/not-found.js`** → Özel 404 sayfası.
 
 ---
 

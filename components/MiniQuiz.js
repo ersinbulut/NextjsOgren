@@ -14,7 +14,10 @@
 import { useState } from "react";
 import { quizSorulari } from "@/data/dersler";
 
-export default function MiniQuiz() {
+export default function MiniQuiz({
+  sorular = quizSorulari,
+  konuAdi = "Next.js",
+}) {
   // Hangi soruda olduğumuzu tutar (0'dan başlar)
   const [soruIndex, setSoruIndex] = useState(0);
   // Kullanıcının seçtiği şıkkı tutar (henüz seçmediyse null)
@@ -24,7 +27,7 @@ export default function MiniQuiz() {
   // Quiz bitti mi?
   const [bittiMi, setBittiMi] = useState(false);
 
-  const mevcutSoru = quizSorulari[soruIndex];
+  const mevcutSoru = sorular[soruIndex];
 
   // Kullanıcı bir şıkka tıkladığında çalışır
   function secenekSec(index) {
@@ -39,7 +42,7 @@ export default function MiniQuiz() {
 
   // Sonraki soruya geçer veya testi bitirir
   function sonrakiSoru() {
-    if (soruIndex + 1 < quizSorulari.length) {
+    if (soruIndex + 1 < sorular.length) {
       setSoruIndex((i) => i + 1);
       setSecilenIndex(null);
     } else {
@@ -61,11 +64,11 @@ export default function MiniQuiz() {
       <div className="kart" style={{ textAlign: "center", padding: "2rem" }}>
         <span className="etiket etiket-yesil">Quiz Tamamlandı!</span>
         <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
-          Skorunuz: {puan} / {quizSorulari.length}
+          Skorunuz: {puan} / {sorular.length}
         </h3>
         <p style={{ marginBottom: "1.25rem" }}>
-          {puan === quizSorulari.length
-            ? "Harikasınız! Next.js temel kavramlarını tamamen kaptınız!"
+          {puan === sorular.length
+            ? `Harikasınız! ${konuAdi} temel kavramlarını tamamen kaptınız!`
             : "Çok iyi gidiyorsunuz! Derslere göz atıp tekrar deneyebilirsiniz."}
         </p>
         <button
@@ -92,7 +95,7 @@ export default function MiniQuiz() {
         }}
       >
         <span className="etiket">
-          Soru {soruIndex + 1} / {quizSorulari.length}
+          Soru {soruIndex + 1} / {sorular.length}
         </span>
         <span style={{ color: "var(--metin-soluk)", fontSize: "0.9rem" }}>
           Doğru: <strong style={{ color: "var(--yesil)" }}>{puan}</strong>
@@ -147,7 +150,7 @@ export default function MiniQuiz() {
             className="buton buton-ana"
             onClick={sonrakiSoru}
           >
-            {soruIndex + 1 < quizSorulari.length
+            {soruIndex + 1 < sorular.length
               ? "Sonraki Soru →"
               : "Sonucu Gör"}
           </button>
