@@ -1,0 +1,12 @@
+# Bağımlılıklar
+node_modules/
+
+# Next.js derleme çıktıları
+.next/
+out/
+
+# Ortam değişkenleri (şifreler, API anahtarları vb.)
+.env*.local
+
+# Sistem dosyaları
+.DS_Store

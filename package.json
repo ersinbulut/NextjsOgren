@@ -1,0 +1,16 @@
+{
+  "name": "nextjs-ogrenme-rehberi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next.js (App Router) temellerini Türkçe açıklamalar ve canlı örneklerle öğreten etkileşimli uygulama.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}

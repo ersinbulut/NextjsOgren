@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "baslik": "app/ klasör yapısını ve page.js mantığını incele",
+    "kategori": "Temel",
+    "tamamlandi": true,
+    "tarih": "Başlangıç görevi"
+  },
+  {
+    "id": 2,
+    "baslik": "Server Actions ile form gönderip data/gorevler.json dosyasını kontrol et",
+    "kategori": "Pratik",
+    "tamamlandi": false,
+    "tarih": "Başlangıç görevi"
+  },
+  {
+    "id": 3,
+    "baslik": "Sunucuyu kapatıp aç ve verilerin kalıcı olduğunu gör",
+    "kategori": "Orta",
+    "tamamlandi": false,
+    "tarih": "Başlangıç görevi"
+  }
+]
