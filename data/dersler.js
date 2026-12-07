@@ -19,6 +19,7 @@ export const dersler = [
     zorluk: "Başlangıç",
     sure: "3 dk",
     ilgiliDosya: "app/page.js ve app/dersler/page.js",
+    ilgiliDosyalar: ["app/page.js", "app/dersler/page.js"],
     ozet:
       "React'ta sayfalar arası geçiş için React Router kurmanız gerekir. Next.js'te buna gerek yoktur! app/ klasörünün içine açtığınız her klasör bir URL adresine dönüşür.",
     maddeler: [
@@ -53,7 +54,8 @@ export default function HakkimdaSayfasi() {
       "Navbar ve Footer gibi her sayfada aynı kalan kısımları tek bir dosyada tanımlayın.",
     zorluk: "Başlangıç",
     sure: "3 dk",
-    ilgiliDosya: "app/layout.js",
+    ilgiliDosya: "app/layout.js ve components/Navigasyon.js",
+    ilgiliDosyalar: ["app/layout.js", "components/Navigasyon.js"],
     ozet:
       "Bir web sitesinde üst menü (Navbar) ve alt bilgi (Footer) neredeyse tüm sayfalarda aynıdır. Bunları her sayfada tek tek kopyalamak yerine layout.js içine bir kez yazarız.",
     maddeler: [
@@ -93,6 +95,7 @@ export default function RootLayout({ children }) {
     zorluk: "Temel",
     sure: "5 dk",
     ilgiliDosya: "app/bilesenler/page.js ve components/SayacOrnegi.js",
+    ilgiliDosyalar: ["app/bilesenler/page.js", "components/SayacOrnegi.js"],
     ozet:
       "Next.js App Router'da yazdığınız TÜM bileşenler varsayılan olarak Server Component (Sunucu Bileşeni) olarak çalışır. Tıklama, useState gibi kullanıcı etkileşimi gerektiğinde dosyanın en üstüne 'use client' yazarız.",
     maddeler: [
@@ -125,7 +128,8 @@ export default function Sayac() {
       "100 tane ürün veya blog yazısı için 100 ayrı dosya yerine tek bir [slug] şablonu kullanın.",
     zorluk: "Temel",
     sure: "4 dk",
-    ilgiliDosya: "app/dersler/[slug]/page.js",
+    ilgiliDosya: "app/dersler/[slug]/page.js ve app/not-found.js",
+    ilgiliDosyalar: ["app/dersler/[slug]/page.js", "app/not-found.js"],
     ozet:
       "Şu an okuduğunuz bu sayfa bile bir Dinamik Rota ile oluşturuldu! Klasör adını köşeli parantez içinde [slug] şeklinde yazarsanız, URL'deki o kısım değişken haline gelir.",
     maddeler: [
@@ -160,6 +164,7 @@ export default async function DersDetay({ params }) {
     zorluk: "Orta",
     sure: "4 dk",
     ilgiliDosya: "app/veri-cekme/page.js ve app/veri-cekme/loading.js",
+    ilgiliDosyalar: ["app/veri-cekme/page.js", "app/veri-cekme/loading.js"],
     ozet:
       "Klasik React'ta veri çekmek için useState + useEffect + isLoading üçlüsünü yazardık. Next.js Server Component'lerde bileşenin kendisini 'async' yapıp doğrudan 'await' ile veri çekebilirsiniz!",
     maddeler: [
@@ -193,7 +198,8 @@ export default async function VeriSayfasi() {
       "Ayrı bir Express/Node sunucusu kurmadan Next.js içinde GET, POST, DELETE endpoint'leri yazın.",
     zorluk: "Orta",
     sure: "5 dk",
-    ilgiliDosya: "app/api/notlar/route.js ve app/api-ornegi/page.js",
+    ilgiliDosya: "app/api/notlar/route.js ve components/ApiTestKutusu.js",
+    ilgiliDosyalar: ["app/api/notlar/route.js", "components/ApiTestKutusu.js"],
     ozet:
       "Next.js tam kapsamlı (Full-Stack) bir framework'tür. app/api/ klasörü içine 'route.js' dosyası koyarak JSON döndüren gerçek backend API'leri oluşturabilirsiniz.",
     maddeler: [
@@ -224,6 +230,10 @@ export async function GET() {
     zorluk: "Orta",
     sure: "5 dk",
     ilgiliDosya: "app/server-actions/actions.js ve components/ServerActionForm.js",
+    ilgiliDosyalar: [
+      "app/server-actions/actions.js",
+      "components/ServerActionForm.js",
+    ],
     ozet:
       "Server Actions ('use server'), form gönderildiğinde doğrudan sunucuda çalışan JavaScript fonksiyonlarıdır. API endpoint'i yazmadan veriyi sunucuda doğrulayıp kaydedebilir ve revalidatePath() ile ekranı anında güncelleyebilirsiniz.",
     maddeler: [
@@ -261,6 +271,7 @@ export async function gorevEkleAction(oncekiDurum, formData) {
     zorluk: "İleri Başlangıç",
     sure: "5 dk",
     ilgiliDosya: "lib/veritabani.js ve data/gorevler.json",
+    ilgiliDosyalar: ["lib/veritabani.js", "data/gorevler.json"],
     ozet:
       "Next.js Server Component'ler ve Server Actions sunucuda çalıştığı için doğrudan veritabanına bağlanabilirler. Temiz bir proje için veritabanı kodlarını ayrı bir lib/veritabani.js (Veri Erişim Katmanı) dosyasında toplarız.",
     maddeler: [

@@ -18,6 +18,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dersler } from "@/data/dersler";
+import { projeDosyalariniOku } from "@/lib/dosyaOku";
+import AcilirKodKarti from "@/components/AcilirKodKarti";
+
+/**
+ * generateStaticParams: Tüm ders sayfalarını derleme anında (build time)
+ * önceden statik olarak üretir (SSG - Static Site Generation).
+ * Böylece hem sayfalar ışık hızında açılır hem de proje kaynak dosyaları
+ * Vercel'de canlı yayında sorunsuzca okunup sayfaya gömülür!
+ */
+export function generateStaticParams() {
+  return dersler.map((ders) => ({
+    slug: ders.slug,
+  }));
+}
 
 /**
  * generateMetadata: Dinamik sayfalar için SEO başlığını (sekme adını)
@@ -50,6 +64,9 @@ export default async function DersDetaySayfasi({ params }) {
   if (!ders) {
     notFound();
   }
+
+  // 4. Bu derse ait gerçek proje dosyalarını sunucuda/derlemede okuyoruz
+  const dosyaIcerikleri = await projeDosyalariniOku(ders.ilgiliDosyalar);
 
   // Önceki ve sonraki dersleri hesaplıyoruz (kolay gezinme için)
   const oncekiDers = dersIndex > 0 ? dersler[dersIndex - 1] : null;
@@ -94,11 +111,11 @@ export default async function DersDetaySayfasi({ params }) {
         </h1>
         <p style={{ fontSize: "1.03rem", color: "var(--metin)" }}>{ders.ozet}</p>
 
-        <div className="bilgi-kutusu" style={{ marginBottom: 0 }}>
-          <strong>Bu projede hangi dosyaya bakmalısın?</strong>{" "}
-          <code className="satir-ici-kod">{ders.ilgiliDosya}</code> dosyasını
-          editörde açıp içindeki Türkçe yorum satırlarını okuyabilirsin!
-        </div>
+        {/* Açılır Kart: Canlı sitede gerçek proje dosyalarının kodlarını gösterir */}
+        <AcilirKodKarti
+          ilgiliDosyaMetni={ders.ilgiliDosya}
+          dosyalar={dosyaIcerikleri}
+        />
       </div>
 
       {/* Önemli Maddeler */}
